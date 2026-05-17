@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedagogik Kreativlik Ustasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- OVERLAY (mobile) -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ============================================================
+     SIDEBAR
+     ============================================================ -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <div class="brand-logo">
+      <div class="brand-icon">🎓</div>
+      <div>
+        <div class="brand-name">Pedagogik<br>Kreativlik</div>
+      </div>
+    </div>
+    <div class="brand-sub">Kompetentlik va kreativlik fani</div>
+  </div>
+
+  <nav class="nav-section">
+    <div class="nav-label">Asosiy</div>
+
+    <div class="nav-item active" onclick="navigate('dashboard', this)" data-page="dashboard">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-text">
+        <div class="nav-title">Bosh sahifa</div>
+        <div class="nav-desc">Dashboard va umumiy ko'rinish</div>
+      </div>
+    </div>
+
+    <div class="nav-label" style="margin-top:16px">AI Vositalar</div>
+
+    <div class="nav-item" onclick="navigate('dars', this)" data-page="dars">
+      <div class="nav-icon">📋</div>
+      <div class="nav-text">
+        <div class="nav-title">Dars Rejasi</div>
+        <div class="nav-desc">Kreativ reja generatori</div>
+      </div>
+      <div class="nav-badge">AI</div>
+    </div>
+
+    <div class="nav-item" onclick="navigate('quiz', this)" data-page="quiz">
+      <div class="nav-icon">🧠</div>
+      <div class="nav-text">
+        <div class="nav-title">Quiz</div>
+        <div class="nav-desc">Bilimni sinash testi</div>
+      </div>
+      <div class="nav-badge">AI</div>
+    </div>
+
+    <div class="nav-item" onclick="navigate('esse', this)" data-page="esse">
+      <div class="nav-icon">✍️</div>
+      <div class="nav-text">
+        <div class="nav-title">Esse Baholash</div>
+        <div class="nav-desc">Yozma ishlarni tahlil etish</div>
+      </div>
+      <div class="nav-badge">AI</div>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="ai-badge">
+      <div class="ai-dot"></div>
+      <span>ChatGPT ulangan</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ============================================================
+     MAIN WRAPPER
+     ============================================================ -->
+<div class="main-wrapper">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="burger" onclick="toggleSidebar()">☰</button>
+      <div class="breadcrumb">
+        Pedagogik Kreativlik
+        <span class="sep">/</span>
+        <span id="breadcrumbCurrent">Bosh sahifa</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-tag">✦ AI Powered</div>
+    </div>
+  </header>
+
+  <!-- ===========================
+       PAGE: DASHBOARD
+       =========================== -->
+  <div class="page-content active" id="page-dashboard">
+
+    <div class="dash-hero">
+      <h1>Xush kelibsiz,<br><em>O'qituvchi!</em></h1>
+      <p>Pedagogik kompetentlik va kreativlik fanini o'qitishda AI yordamchingiz. Dars rejalari, testlar va esse baholash — hammasi bir joyda.</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card" data-icon="📋">
+        <span class="num">3</span>
+        <span class="lbl">AI Vosita mavjud</span>
+        <span class="trend">↑ To'liq ishlamoqda</span>
+      </div>
+      <div class="stat-card" data-icon="🧠">
+        <span class="num">7</span>
+        <span class="lbl">Quiz mavzulari</span>
+        <span class="trend">↑ Dinamik savollar</span>
+      </div>
+      <div class="stat-card" data-icon="⚡">
+        <span class="num">~15s</span>
+        <span class="lbl">O'rtacha javob vaqti</span>
+        <span class="trend">Claude Sonnet 4</span>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card" onclick="navigate('dars', null)">
+        <span class="fc-icon">📋</span>
+        <div class="fc-title">Dars Rejasi Generatori</div>
+        <div class="fc-desc">Mavzu, dars turi va davomiyligini kiriting — AI siz uchun professional kreativ dars rejasi tuzadi.</div>
+        <div class="fc-footer">
+          <span class="fc-tag">5 ta parametr</span>
+          <span class="fc-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="feature-card" onclick="navigate('quiz', null)">
+        <span class="fc-icon">🧠</span>
+        <div class="fc-title">Interaktiv Quiz</div>
+        <div class="fc-desc">7 ta mavzu, 3 ta qiyinlik darajasi. AI real vaqtda savollar yaratadi — har safar yangi!</div>
+        <div class="fc-footer">
+          <span class="fc-tag">5 savol / o'yin</span>
+          <span class="fc-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="feature-card" onclick="navigate('esse', null)">
+        <span class="fc-icon">✍️</span>
+        <div class="fc-title">Esse Baholovchi</div>
+        <div class="fc-desc">4 ta mezon: mazmun, terminologiya, mantiq, kreativlik. AI batafsil tavsiyalar bilan baholaydi.</div>
+        <div class="fc-footer">
+          <span class="fc-tag">0–10 balli</span>
+          <span class="fc-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-card">
+        <div class="info-card-header">💡 Foydalanish bo'yicha maslahatlar</div>
+        <div class="info-card-body">
+          <div class="tip-item">
+            <div class="tip-num">1</div>
+            <div class="tip-text">Dars rejasida mavzuni qancha aniq yozsangiz, shuncha yaxshi natija olasiz.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">2</div>
+            <div class="tip-text">Quizda "Qiyin" darajani tanlasangiz, chuqurroq tushunish uchun savollar beriladi.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">3</div>
+            <div class="tip-text">Esse baholashda savol ham yozilsa, AI kontekstga mos aniqroq baho beradi.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">4</div>
+            <div class="tip-text">Natijalarni "Nusxa olish" tugmasi orqali word yoki emailga ko'chirish mumkin.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-header">⌨️ Tezkor navigatsiya</div>
+        <div class="info-card-body">
+          <div class="shortcut-item">
+            <span class="shortcut-name">🏠 Bosh sahifa</span>
+            <div class="shortcut-key"><span class="key">Alt</span><span class="key">1</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-name">📋 Dars rejasi</span>
+            <div class="shortcut-key"><span class="key">Alt</span><span class="key">2</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-name">🧠 Quiz</span>
+            <div class="shortcut-key"><span class="key">Alt</span><span class="key">3</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-name">✍️ Esse baholash</span>
+            <div class="shortcut-key"><span class="key">Alt</span><span class="key">4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       PAGE: DARS REJASI
+       =========================== -->
+  <div class="page-content" id="page-dars">
+    <div class="section-header">
+      <h2>📋 Dars Rejasi Generatori</h2>
+      <p>Mavzu va parametrlarni kiriting — AI siz uchun to'liq strukturalangan kreativ dars rejasi tuzadi.</p>
+    </div>
+    <div class="tool-frame">
+      <iframe src="1-dars-rejasi.html" id="frame-dars" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- ===========================
+       PAGE: QUIZ
+       =========================== -->
+  <div class="page-content" id="page-quiz">
+    <div class="section-header">
+      <h2>🧠 Pedagogik Quiz</h2>
+      <p>Mavzuni tanlang, qiyinlik darajasini belgilang va bilimlaringizni AI yaratgan savollar bilan sinab ko'ring.</p>
+    </div>
+    <div class="tool-frame">
+      <iframe src="2-quiz.html" id="frame-quiz" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- ===========================
+       PAGE: ESSE
+       =========================== -->
+  <div class="page-content" id="page-esse">
+    <div class="section-header">
+      <h2>✍️ Esse Baholovchi</h2>
+      <p>Talabaning yozma javobini kiriting — AI 4 ta mezon asosida professional baho va tavsiyalar beradi.</p>
+    </div>
+    <div class="tool-frame">
+      <iframe src="3-esse-baholash.html" id="frame-esse" loading="lazy"></iframe>
+    </div>
+  </div>
+
+</div><!-- /.main-wrapper -->
+
+<script>
+const pages = {
+  dashboard: 'Bosh sahifa',
+  dars:      'Dars Rejasi',
+  quiz:      'Quiz',
+  esse:      'Esse Baholash'
+};
+
+function navigate(page, navEl) {
+  // Update pages
+  document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    // Re-trigger animation
+    target.style.animation = 'none';
+    target.offsetHeight;
+    target.style.animation = '';
+  }
+
+  // Update nav items
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) {
+    navEl.classList.add('active');
+  } else {
+    const match = document.querySelector(`.nav-item[data-page="${page}"]`);
+    if (match) match.classList.add('active');
+  }
+
+  // Breadcrumb
+  document.getElementById('breadcrumbCurrent').textContent = pages[page] || page;
+
+  // Scroll top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Close mobile sidebar
+  closeSidebar();
+}
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('visible');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('visible');
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.altKey) {
+    if (e.key === '1') navigate('dashboard', null);
+    if (e.key === '2') navigate('dars', null);
+    if (e.key === '3') navigate('quiz', null);
+    if (e.key === '4') navigate('esse', null);
+  }
+});
+
+// Auto-resize iframes
+function resizeFrames() {
+  document.querySelectorAll('.tool-frame iframe').forEach(frame => {
+    frame.onload = () => {
+      try {
+        const h = frame.contentDocument.body.scrollHeight;
+        if (h > 400) frame.style.minHeight = h + 'px';
+      } catch(e) {}
+    };
+  });
+}
+resizeFrames();
+</script>
+</body>
+</html>

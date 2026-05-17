@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esse Baholovchi — Pedagogik AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fafaf7;
+    --white: #ffffff;
+    --ink: #1c1c1e;
+    --ink2: #3a3a3c;
+    --muted: #8e8e93;
+    --border: #e5e5ea;
+    --border2: #d1d1d6;
+    --sage: #5a7a6a;
+    --sage-l: #eef4f0;
+    --sage-m: #c8ddd3;
+    --amber: #b5600a;
+    --amber-l: #fef3e2;
+    --red: #c0392b;
+    --red-l: #fdf0ee;
+    --blue: #1e5f8e;
+    --blue-l: #eef4fb;
+    --score-h: #2d6a4f;
+    --score-h-l: #d8f3dc;
+    --score-m: #b5600a;
+    --score-m-l: #fef3e2;
+    --score-l: #9b2226;
+    --score-l-l: #fde8e8;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* Sidebar layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 32px 28px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .app-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--ink);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .sidebar-header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-header p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .sidebar-section {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-section h3 {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .rubric-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .rubric-item:last-child { border: none; }
+
+  .rubric-name { color: var(--ink2); font-weight: 500; }
+  .rubric-pts { color: var(--muted); font-size: 12px; }
+
+  .criteria-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--sage-l);
+    border-radius: 30px;
+    font-size: 12px;
+    color: var(--sage);
+    font-weight: 500;
+    margin: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+
+  .criteria-tag:hover { background: var(--sage-m); }
+  .criteria-tag.active { background: var(--sage); color: white; }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 20px 28px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* MAIN */
+  .main-content {
+    padding: 48px 52px 80px;
+    max-width: 720px;
+  }
+
+  .page-title {
+    margin-bottom: 40px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+  .page-title h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .page-title p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* Form */
+  .form-section { margin-bottom: 32px; animation: fadeIn 0.4s ease both; }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .field-num {
+    width: 26px;
+    height: 26px;
+    background: var(--ink);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .field-label span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .field-label .optional {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 16px 18px;
+    resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(90,122,106,0.12);
+  }
+
+  textarea::placeholder { color: rgba(142,142,147,0.7); }
+
+  #savol { min-height: 80px; }
+  #esse { min-height: 180px; }
+
+  .word-count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    height: 18px;
+  }
+
+  /* Level selector */
+  .level-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .level-btn {
+    flex: 1;
+    padding: 11px 8px;
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    background: var(--white);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink2);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .level-btn:hover { border-color: var(--sage); }
+  .level-btn.active { background: var(--sage); border-color: var(--sage); color: white; font-weight: 500; }
+
+  /* Submit */
+  .submit-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .submit-btn {
+    padding: 14px 32px;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .submit-btn:hover { background: var(--sage); transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .submit-hint { font-size: 12px; color: var(--muted); }
+
+  /* Loader */
+  .loader {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 0;
+  }
+  .loader.visible { display: flex; }
+
+  .loader-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .loader-fill {
+    height: 100%;
+    background: var(--sage);
+    border-radius: 2px;
+    animation: loadFill 2.5s ease infinite;
+  }
+
+  @keyframes loadFill {
+    0% { width: 0%; }
+    70% { width: 85%; }
+    100% { width: 95%; }
+  }
+
+  .loader span { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  /* RESULT */
+  .result-section {
+    display: none;
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+    animation: fadeIn 0.5s ease;
+  }
+  .result-section.visible { display: block; }
+
+  .result-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .result-topbar h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .overall-score {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  .overall-score.high { background: var(--score-h-l); color: var(--score-h); }
+  .overall-score.mid { background: var(--score-m-l); color: var(--score-m); }
+  .overall-score.low { background: var(--score-l-l); color: var(--score-l); }
+
+  /* Score cards */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .score-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+
+  .score-card .meter {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .score-card .meter-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .score-card .val {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .score-card .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+
+  /* Text sections */
+  .result-block {
+    margin-bottom: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .block-header {
+    padding: 14px 20px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .block-body {
+    padding: 18px 20px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink2);
+    white-space: pre-wrap;
+  }
+
+  .block-header.pos { color: var(--score-h); }
+  .block-header.neg { color: var(--red); }
+  .block-header.neu { color: var(--blue); }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .action-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    background: var(--white);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .action-btn:hover { border-color: var(--sage); color: var(--sage); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .main-content { padding: 32px 24px 60px; max-width: 100%; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="app-icon">✍️</div>
+      <h1>Esse Baholovchi</h1>
+      <p>AI yordamida esse va yozma ishlarni professional baholash</p>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Baholash mezonlari</h3>
+      <div class="rubric-item"><span class="rubric-name">Mazmun to'liqligi</span><span class="rubric-pts">0–10</span></div>
+      <div class="rubric-item"><span class="rubric-name">Terminologiya</span><span class="rubric-pts">0–10</span></div>
+      <div class="rubric-item"><span class="rubric-name">Mantiqiy tuzilma</span><span class="rubric-pts">0–10</span></div>
+      <div class="rubric-item"><span class="rubric-name">Kreativlik</span><span class="rubric-pts">0–10</span></div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Mavzu sohalari</h3>
+      <div>
+        <span class="criteria-tag active" onclick="toggleTag(this)">📚 Pedagogika</span>
+        <span class="criteria-tag" onclick="toggleTag(this)">💡 Kreativlik</span>
+        <span class="criteria-tag" onclick="toggleTag(this)">🎓 Ta'lim metodlari</span>
+        <span class="criteria-tag" onclick="toggleTag(this)">🔄 Refleksiya</span>
+        <span class="criteria-tag" onclick="toggleTag(this)">💻 EdTech</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Ta'lim darajasi</h3>
+      <div class="level-row">
+        <button class="level-btn active" onclick="setLevel(this,'bakalavr')">Bakalavr</button>
+        <button class="level-btn" onclick="setLevel(this,'magistr')">Magistr</button>
+        <button class="level-btn" onclick="setLevel(this,'doktorant')">PhD</button>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      AI baholash referans sifatida foydalaning. O'qituvchi yakuniy baho qo'yadi.
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="page-title">
+      <h2>Esse yoki Javobni Baholash</h2>
+      <p>Savol va talabaning javobini kiriting — AI professional mezonlar asosida baholaydi va tavsiyalar beradi.</p>
+    </div>
+
+    <div class="form-section" style="animation-delay:0.05s">
+      <div class="field-label">
+        <div class="field-num">1</div>
+        <span>Savol yoki topshiriq <span class="optional">(ixtiyoriy)</span></span>
+      </div>
+      <textarea id="savol" placeholder="Masalan: Pedagogik kompetentlikning tarkibiy qismlarini tushuntiring va ularning ta'limdagi ahamiyatini baholang..."></textarea>
+    </div>
+
+    <div class="form-section" style="animation-delay:0.1s">
+      <div class="field-label">
+        <div class="field-num">2</div>
+        <span>Talabaning javobi yoki essesi</span>
+      </div>
+      <textarea id="esse" placeholder="Talabaning yozgan matnini bu yerga joylang..." oninput="countWords()"></textarea>
+      <div class="word-count" id="wordCount"></div>
+    </div>
+
+    <div class="form-section" style="animation-delay:0.15s">
+      <div class="submit-row">
+        <button class="submit-btn" id="submitBtn" onclick="submitEsse()">
+          <span>⚡</span> Baholashni boshlash
+        </button>
+        <span class="submit-hint">Odatda 10–20 soniyada tayyor</span>
+      </div>
+    </div>
+
+    <div class="loader" id="loader">
+      <span>Tahlil qilinmoqda...</span>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-section" id="resultSection">
+      <div class="result-topbar">
+        <h3>Baholash natijalari</h3>
+        <div class="overall-score" id="overallScore">—</div>
+      </div>
+
+      <div class="score-grid" id="scoreGrid"></div>
+
+      <div class="result-block">
+        <div class="block-header pos">✅ Kuchli tomonlari</div>
+        <div class="block-body" id="blockPos"></div>
+      </div>
+
+      <div class="result-block">
+        <div class="block-header neg">🔧 Yaxshilash kerak</div>
+        <div class="block-body" id="blockNeg"></div>
+      </div>
+
+      <div class="result-block">
+        <div class="block-header neu">💡 Xulosa va tavsiyalar</div>
+        <div class="block-body" id="blockNeu"></div>
+      </div>
+
+      <div class="action-row">
+        <button class="action-btn" onclick="copyAll()">📋 Nusxa olish</button>
+        <button class="action-btn" onclick="clearForm()">🔄 Yangi baholash</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+let selectedLevel = 'bakalavr';
+let fullResultText = '';
+
+function setLevel(el, level) {
+  document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  selectedLevel = level;
+}
+
+function toggleTag(el) {
+  el.classList.toggle('active');
+}
+
+function countWords() {
+  const text = document.getElementById('esse').value;
+  const wc = text.trim() ? text.trim().split(/\s+/).length : 0;
+  document.getElementById('wordCount').textContent = wc ? wc + ' so\'z' : '';
+}
+
+async function submitEsse() {
+  const savol = document.getElementById('savol').value.trim();
+  const esse = document.getElementById('esse').value.trim();
+  if (!esse) {
+    document.getElementById('esse').style.borderColor = '#e63946';
+    setTimeout(() => document.getElementById('esse').style.borderColor = '', 2000);
+    return;
+  }
+
+  const tags = [...document.querySelectorAll('.criteria-tag.active')].map(t => t.textContent.trim()).join(', ');
+
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('loader').classList.add('visible');
+  document.getElementById('resultSection').classList.remove('visible');
+
+  try {
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1200,
+        system: `Sen pedagogika fani bo'yicha akademik baholovchi ekspertsan. 
+Faqat o'zbek tilida, professional va ob'ektiv baholaysan. 
+Faqat quyidagi JSON formatida javob ber, boshqa hech narsa yozma:
+{
+  "umumiy": 7,
+  "mazmun": 7,
+  "terminologiya": 6,
+  "mantiq": 7,
+  "kreativlik": 5,
+  "kuchli": "kuchli tomonlar matni (2-3 ta konkret jihati)",
+  "zaif": "zaif tomonlar matni (2-3 ta aniq tavsiya bilan)",
+  "xulosa": "umumiy xulosa va keyingi qadamlar"
+}
+Barcha baholar 1-10 oralig'ida bo'lsin.`,
+        messages: [{
+          role: "user",
+          content: `Ta'lim darajasi: ${selectedLevel}
+Mavzu sohalari: ${tags || 'Pedagogika'}
+${savol ? 'Savol/topshiriq: ' + savol : ''}
+
+Talabaning javobi:
+${esse}`
+        }]
+      })
+    });
+    const data = await resp.json();
+    let raw = data.content[0].text.trim().replace(/```json|```/g, '').trim();
+    const result = JSON.parse(raw);
+    renderResult(result);
+  } catch(e) {
+    document.getElementById('blockNeu').textContent = "Xatolik: " + e.message + "\nQayta urinib ko'ring.";
+    document.getElementById('resultSection').classList.add('visible');
+  }
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('loader').classList.remove('visible');
+}
+
+function renderResult(r) {
+  const overall = r.umumiy;
+  const el = document.getElementById('overallScore');
+  el.textContent = overall + '/10 — ' + (overall >= 8 ? '⭐ A\'lo' : overall >= 6 ? '👍 Yaxshi' : overall >= 4 ? '📖 Qoniqarli' : '⚠️ Yetarli emas');
+  el.className = 'overall-score ' + (overall >= 7 ? 'high' : overall >= 5 ? 'mid' : 'low');
+
+  const metrics = [
+    { lbl: 'Mazmun', val: r.mazmun, color: '#2d6a4f' },
+    { lbl: 'Terminologiya', val: r.terminologiya, color: '#1e5f8e' },
+    { lbl: 'Mantiq', val: r.mantiq, color: '#6b4f87' },
+    { lbl: 'Kreativlik', val: r.kreativlik, color: '#b5600a' },
+  ];
+
+  const grid = document.getElementById('scoreGrid');
+  grid.innerHTML = '';
+  metrics.forEach(m => {
+    const pct = Math.round(m.val * 10);
+    grid.innerHTML += `<div class="score-card">
+      <div class="meter"><div class="meter-fill" id="mf-${m.lbl}" style="width:0%;background:${m.color}"></div></div>
+      <span class="val" style="color:${m.color}">${m.val}</span>
+      <span class="lbl">${m.lbl}</span>
+    </div>`;
+    setTimeout(() => {
+      const el = document.getElementById('mf-' + m.lbl);
+      if (el) el.style.width = pct + '%';
+    }, 300);
+  });
+
+  document.getElementById('blockPos').textContent = r.kuchli;
+  document.getElementById('blockNeg').textContent = r.zaif;
+  document.getElementById('blockNeu').textContent = r.xulosa;
+
+  fullResultText = `BAHOLASH NATIJASI\n\nUmumiy baho: ${r.umumiy}/10\nMazmun: ${r.mazmun}/10\nTerminologiya: ${r.terminologiya}/10\nMantiq: ${r.mantiq}/10\nKreativlik: ${r.kreativlik}/10\n\nKuchli tomonlari:\n${r.kuchli}\n\nYaxshilash kerak:\n${r.zaif}\n\nXulosa:\n${r.xulosa}`;
+
+  document.getElementById('resultSection').classList.add('visible');
+  document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyAll() {
+  navigator.clipboard.writeText(fullResultText).then(() => {
+    const btn = document.querySelectorAll('.action-btn')[0];
+    btn.textContent = '✅ Nusxa olindi!';
+    setTimeout(() => btn.innerHTML = '📋 Nusxa olish', 2000);
+  });
+}
+
+function clearForm() {
+  document.getElementById('savol').value = '';
+  document.getElementById('esse').value = '';
+  document.getElementById('wordCount').textContent = '';
+  document.getElementById('resultSection').classList.remove('visible');
+}
+</script>
+</body>
+</html>
